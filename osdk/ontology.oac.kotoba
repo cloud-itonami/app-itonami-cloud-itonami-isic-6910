@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6910
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.globalincorporationactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6910")
+  (:iri-base "https://itonami.cloud/ns/global-incorporation-actor#")
+
+  (class :global-incorporation-actor/IncorporationFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:global-incorporation-actor/DomainGovernedArtifact])
+    (:primary-key :global-incorporation-actor/entityId)
+    (:required [:global-incorporation-actor/entityId :global-incorporation-actor/proposedName :global-incorporation-actor/jurisdictionCode :global-incorporation-actor/filingStatus :global-incorporation-actor/governorId])
+    (:invariant "The registrar-LLM may only produce outputs within the policyVersion bounds declared by the active RegistrarGovernor; any out-of-bounds outpu")
+    (:meaning "Governance boundary between the registrar-LLM and the policy enforcement layer"))
+
+  (class :global-incorporation-actor/RegisteredAgent
+    (:extends [:kotoba/Resource])
+    (:implements [:global-incorporation-actor/DomainGovernedArtifact])
+    (:primary-key :global-incorporation-actor/agentId)
+    (:required [:global-incorporation-actor/agentId :global-incorporation-actor/licenseNumber :global-incorporation-actor/activeStatus :global-incorporation-actor/jurisdictions :global-incorporation-actor/registeredAt :global-incorporation-actor/entityId])
+    (:invariant "An IncorporationFiling cannot transition to approved status unless all linked KycVerification records have verificationResult equal to 'pass")
+    (:meaning "Compliance gate ensuring no filing proceeds without verified identity"))
+
+  (class :global-incorporation-actor/KycVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:global-incorporation-actor/DomainGovernedArtifact])
+    (:primary-key :global-incorporation-actor/verificationId)
+    (:required [:global-incorporation-actor/verificationId :global-incorporation-actor/documentType :global-incorporation-actor/verificationResult :global-incorporation-actor/riskScore :global-incorporation-actor/verifiedAt :global-incorporation-actor/entityId])
+    (:invariant "FormationPhase records linked to a single IncorporationFiling must have strictly monotonically increasing sequenceOrder values, and no phase")
+    (:meaning "Lifecycle ordering constraint for the formation pipeline"))
+
+  (class :global-incorporation-actor/RegistrarGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:global-incorporation-actor/DomainGovernedArtifact])
+    (:primary-key :global-incorporation-actor/governorId)
+    (:required [:global-incorporation-actor/governorId :global-incorporation-actor/policyVersion :global-incorporation-actor/enforcementMode :global-incorporation-actor/auditTrailEnabled :global-incorporation-actor/lastPolicyUpdate])
+    (:invariant "No new IncorporationFiling may be assigned to a RegisteredAgent whose activeStatus is false or whose licenseNumber is not present in the cur")
+    (:meaning "Registered agent eligibility gate"))
+
+  (class :global-incorporation-actor/FormationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:global-incorporation-actor/DomainGovernedArtifact])
+    (:primary-key :global-incorporation-actor/phaseId)
+    (:required [:global-incorporation-actor/phaseId :global-incorporation-actor/phaseName :global-incorporation-actor/sequenceOrder :global-incorporation-actor/completed :global-incorporation-actor/startedAt :global-incorporation-actor/entityId])
+    (:invariant "Every ActionType execution must produce an immutable audit entry containing the actor identity, target object, timestamp, and before/after s")
+    (:meaning "Append-only audit trail for all governed actions"))
+
+  (class :global-incorporation-actor/CorporateIntelligence
+    (:extends [:kotoba/Resource])
+    (:implements [:global-incorporation-actor/DomainGovernedArtifact])
+    (:primary-key :global-incorporation-actor/intelId)
+    (:required [:global-incorporation-actor/intelId :global-incorporation-actor/sourceProvider :global-incorporation-actor/confidenceLevel :global-incorporation-actor/flagsRaised :global-incorporation-actor/retrievedAt :global-incorporation-actor/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An optional enrichment record providing corporate intelligence data linked to an incorporation filing for due diligence."))
+
+  (relation :global-incorporation-actor/filingAssignedToAgent
+    (:from :global-incorporation-actor/IncorporationFiling)
+    (:to :global-incorporation-actor/RegisteredAgent)
+    (:foreign-key :global-incorporation-actor/entityId))
+
+  (relation :global-incorporation-actor/filingRequiresKyc
+    (:from :global-incorporation-actor/IncorporationFiling)
+    (:to :global-incorporation-actor/KycVerification)
+    (:foreign-key :global-incorporation-actor/entityId))
+
+  (relation :global-incorporation-actor/governorSupervisesFiling
+    (:from :global-incorporation-actor/RegistrarGovernor)
+    (:to :global-incorporation-actor/IncorporationFiling)
+    (:foreign-key :global-incorporation-actor/governorId))
+
+  (relation :global-incorporation-actor/filingContainsPhase
+    (:from :global-incorporation-actor/IncorporationFiling)
+    (:to :global-incorporation-actor/FormationPhase)
+    (:foreign-key :global-incorporation-actor/entityId))
+
+  (relation :global-incorporation-actor/filingEnrichedByIntel
+    (:from :global-incorporation-actor/IncorporationFiling)
+    (:to :global-incorporation-actor/CorporateIntelligence)
+    (:foreign-key :global-incorporation-actor/entityId))
+
+  (action :global-incorporation-actor/submit-incorporation-filing
+    (:target :global-incorporation-actor/IncorporationFiling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a draft filing to submitted status and triggers the registrar-LLM review pipeline."))
+
+  (action :global-incorporation-actor/approve-kyc-verification
+    (:target :global-incorporation-actor/KycVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a pending KYC verification as passed after governor review and updates the linked filing status."))
+
+  (action :global-incorporation-actor/suspend-registered-agent
+    (:target :global-incorporation-actor/RegisteredAgent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the agent's active status to false and blocks new filing assignments until reinstatement."))
+
+  (action :global-incorporation-actor/advance-formation-phase
+    (:target :global-incorporation-actor/FormationPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks the current phase as completed and activates the next sequential phase in the StateGraph."))
+
+  (action :global-incorporation-actor/update-governor-policy
+    (:target :global-incorporation-actor/RegistrarGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a new policy version to the governor and logs the change in the audit trail."))
+
+  (action :global-incorporation-actor/refresh-corporate-intelligence
+    (:target :global-incorporation-actor/CorporateIntelligence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-queries the corporate intelligence provider and updates confidence scores and flags."))
+
+)
