@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IncorporationFiling } from './IncorporationFiling.js';
+import type { Isic6910ConceptNode } from './Isic6910ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegisteredAgent {
+export namespace Isic6910CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'agentId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictions'
-    | 'licenseNumber'
-    | 'registeredAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedAgent: $SingleLinkAccessor<IncorporationFiling>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6910ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AgentId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly agentId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace RegisteredAgent {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace RegisteredAgent {
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdictions'
+     *   display name: 'MappingRelation'
      */
-    readonly jurisdictions: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RegisteredAgent {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegisteredAgent, RegisteredAgent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6910CrosswalkEdge, Isic6910CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegisteredAgent.Props = keyof RegisteredAgent.Props,
-  > = $Osdk.Instance<RegisteredAgent, OPTIONS, K>;
+    K extends keyof Isic6910CrosswalkEdge.Props = keyof Isic6910CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6910CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegisteredAgent.Props = keyof RegisteredAgent.Props,
+    K extends keyof Isic6910CrosswalkEdge.Props = keyof Isic6910CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegisteredAgent extends $ObjectTypeDefinition {
+export interface Isic6910CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegisteredAgent';
-  primaryKeyApiName: 'agentId';
+  apiName: 'Isic6910CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegisteredAgent.ObjectSet;
-    props: RegisteredAgent.Props;
-    linksType: RegisteredAgent.Links;
-    strictProps: RegisteredAgent.StrictProps;
-    requiredProps: 'agentId';
-    apiName: 'RegisteredAgent';
-    description: 'A licensed registered-agent entity authorized to file and manage incorporation documents on behalf of founders.';
-    displayName: 'Registered Agent';
+    objectSet: Isic6910CrosswalkEdge.ObjectSet;
+    props: Isic6910CrosswalkEdge.Props;
+    linksType: Isic6910CrosswalkEdge.Links;
+    strictProps: Isic6910CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6910CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6910 concepts to external registries.';
+    displayName: 'ISIC-6910 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface RegisteredAgent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedAgent: $ObjectMetadata.Link<IncorporationFiling, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6910ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AgentId'
+       *   display name: 'ConceptNodeId'
        */
-      agentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface RegisteredAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface RegisteredAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdictions'
+       *   display name: 'MappingRelation'
        */
-      jurisdictions: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RegisteredAgent extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegisteredAgent';
+    rid: 'ri.Isic6910CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'agentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegisteredAgent = {
+export const Isic6910CrosswalkEdge = {
   type: 'object',
-  apiName: 'RegisteredAgent',
+  apiName: 'Isic6910CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegisteredAgent',
+    rid: 'ri.Isic6910CrosswalkEdge',
   },
-} satisfies RegisteredAgent & { internalDoNotUseMetadata: { rid: string } } as RegisteredAgent;
+} satisfies Isic6910CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6910CrosswalkEdge;
