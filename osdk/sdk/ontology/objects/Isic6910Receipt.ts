@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IncorporationFiling } from './IncorporationFiling.js';
+import type { Isic6910SchemeEntry } from './Isic6910SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistrarGovernor {
+export namespace Isic6910Receipt {
   export type PropertyKeys =
-    | 'auditTrailEnabled'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementMode'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'lastPolicyUpdate'
-    | 'policyVersion'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supervisedFilings: IncorporationFiling.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6910SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditTrailEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditTrailEnabled: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace RegistrarGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementMode'
-     */
-    readonly enforcementMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace RegistrarGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicyUpdate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastPolicyUpdate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace RegistrarGovernor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistrarGovernor, RegistrarGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6910Receipt, Isic6910Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrarGovernor.Props = keyof RegistrarGovernor.Props,
-  > = $Osdk.Instance<RegistrarGovernor, OPTIONS, K>;
+    K extends keyof Isic6910Receipt.Props = keyof Isic6910Receipt.Props,
+  > = $Osdk.Instance<Isic6910Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrarGovernor.Props = keyof RegistrarGovernor.Props,
+    K extends keyof Isic6910Receipt.Props = keyof Isic6910Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistrarGovernor extends $ObjectTypeDefinition {
+export interface Isic6910Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistrarGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isic6910Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistrarGovernor.ObjectSet;
-    props: RegistrarGovernor.Props;
-    linksType: RegistrarGovernor.Links;
-    strictProps: RegistrarGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'RegistrarGovernor';
-    description: 'The governance actor responsible for supervising registrar-LLM decisions, enforcing policy boundaries, and maintaining audit integrity.';
-    displayName: 'Registrar Governor';
+    objectSet: Isic6910Receipt.ObjectSet;
+    props: Isic6910Receipt.Props;
+    linksType: Isic6910Receipt.Links;
+    strictProps: Isic6910Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6910Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6910.';
+    displayName: 'ISIC-6910 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface RegistrarGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supervisedFilings: $ObjectMetadata.Link<IncorporationFiling, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6910SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditTrailEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      auditTrailEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface RegistrarGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementMode'
-       */
-      enforcementMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface RegistrarGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicyUpdate'
+       *   display name: 'ReceiptId'
        */
-      lastPolicyUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface RegistrarGovernor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistrarGovernor';
+    rid: 'ri.Isic6910Receipt';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistrarGovernor = {
+export const Isic6910Receipt = {
   type: 'object',
-  apiName: 'RegistrarGovernor',
+  apiName: 'Isic6910Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistrarGovernor',
+    rid: 'ri.Isic6910Receipt',
   },
-} satisfies RegistrarGovernor & { internalDoNotUseMetadata: { rid: string } } as RegistrarGovernor;
+} satisfies Isic6910Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6910Receipt;
